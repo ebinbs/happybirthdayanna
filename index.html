@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anna..❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+overflow:hidden;
+position:relative;
+}
+
+/* Floating Emojis */
+.emoji{
+position:absolute;
+font-size:30px;
+animation:float 10s linear infinite;
+opacity:.8;
+user-select:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh) rotate(0deg);
+opacity:0;
+}
+20%{opacity:1;}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Slides */
+.slide{
+position:absolute;
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:.7s;
+}
+
+#slide2{
+display:none;
+animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.9);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* Card */
+.container{
+width:90%;
+max-width:500px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+z-index:2;
+}
+
+h1{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.photo{
+width:220px;
+height:220px;
+border-radius:50%;
+object-fit:cover;
+border:5px solid white;
+box-shadow:0 0 20px rgba(255,255,255,.6);
+margin:20px auto;
+display:block;
+}
+
+#wish{
+font-size:18px;
+line-height:1.8;
+min-height:120px;
+}
+
+#wish::after{
+content:"|";
+animation:blink .8s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4081;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* Surprise */
+.cake{
+font-size:90px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+.surprise{
+font-size:22px;
+margin-top:20px;
+line-height:1.7;
+}
+
+.big{
+font-size:50px;
+animation:heart 1s infinite;
+}
+
+@keyframes heart{
+0%{transform:scale(1);}
+50%{transform:scale(1.25);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1">
+
+<div class="container">
+
+<h1>Happy Birthday Anna ❤️</h1>
+
+<img src="photo.jpg" class="photo">
+
+<p id="wish"></p>
+
+<button onclick="openSurprise()">Click Here ❤️</button>
+
+</div>
+
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+
+<div class="container">
+
+<div class="cake"></div>
+
+<h1>Dear Annamolee....</h1>
+
+<div class="big">❤️</div>
+
+<p class="surprise">
+
+
+Happy Birthday to someone who makes the world a little brighter just by being in it.
+
+On your special day, I pray that God blesses you with endless happiness, good health, peace, and strength. Wishing you a year filled with peace, blessings, divine grace, and beautiful moments. May every dream in your heart come true, and may your smile never fade.
+You truly deserve all the love, joy, and success this world has to offer.
+Happy Birthday once again, Annamolee.
+Stay happy, stay blessed, and keep shining. ❤️
+
+</p>
+
+<h2 style="margin-top:20px;">❤️🎁🥰🎂</h2>
+
+<p style="margin-top:15px;font-size:20px;">
+With Lots of Love ❤️<br>
+<b>— Ebin 😊</b>
+</p>
+
+<button onclick="goBack()">⬅ Back</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Typing Animation
+const text="Some people leave a mark on our hearts that time can never erase. On your special day, I pray that God fills your life with peace, blessings, and divine grace. May every silent prayer of your heart be answered, and may you always find reasons to smile. Have a beautiful year ahead. God bless you always. 🤍🎂";
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("wish").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+window.onload=typeWriter;
+
+// Open Surprise
+function openSurprise(){
+document.getElementById("slide1").style.display="none";
+document.getElementById("slide2").style.display="flex";
+}
+
+// Back
+function goBack(){
+document.getElementById("slide2").style.display="none";
+document.getElementById("slide1").style.display="flex";
+}
+
+// Floating Emojis
+const emojis=["❤️","🎂","🎉","🎈","🌸","✨","💖","🥳","🎁","🌹"];
+
+function createEmoji(){
+
+const e=document.createElement("div");
+
+e.className="emoji";
+
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.fontSize=(Math.random()*25+20)+"px";
+
+e.style.animationDuration=(Math.random()*5+6)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+e.remove();
+},11000);
+
+}
+
+setInterval(createEmoji,350);
+
+</script>
+
+</body>
+</html>
